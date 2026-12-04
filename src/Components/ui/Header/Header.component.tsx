@@ -1,11 +1,16 @@
-import { Link } from 'react-router-dom'
-import './header.style.css'
+import './header.style.ts'
 import { IoCartOutline } from 'react-icons/io5'
+import {
+  HeaderContainer,
+  HeaderItem,
+  HeaderItems,
+  HeaderTitle
+} from './header.style.ts'
 
 const Header = () => {
   return (
-    <div className='header-container'>
-      <Link className='header-title' to='/'>
+    <HeaderContainer>
+      <HeaderTitle to='/'>
         <svg
           width='40'
           height='40'
@@ -35,24 +40,24 @@ const Header = () => {
             strokeLinejoin='round'
           />
         </svg>
-        <h2 className='header-items'>CLUB CLOTHING</h2>
-      </Link>
-      <div className='header-items'>
-        <div className='header-item'>
-          <p>Explorar</p>
-        </div>
-        <Link to='/login' className='header-item'>
-          Login
-        </Link>
-        <Link to='/create-account' className='header-item'>
-          <p>Criar conta</p>
-        </Link>
-        <div className='header-item'>
-          <IoCartOutline size='2rem' />
-          <p>Carrinho</p>
-        </div>
-      </div>
-    </div>
+        <HeaderItems>CLUB CLOTHING</HeaderItems>
+      </HeaderTitle>
+      <HeaderItems>
+        <HeaderItem>Explorar</HeaderItem>
+        <HeaderTitle to='/login'>
+          <HeaderItem>Login</HeaderItem>
+        </HeaderTitle>
+        <HeaderTitle to='/create-account'>
+          <HeaderItem>Criar conta</HeaderItem>
+        </HeaderTitle>
+        <HeaderTitle to='/cart'>
+          <HeaderItem>
+            <IoCartOutline size='2rem' />
+            Carrinho
+          </HeaderItem>
+        </HeaderTitle>
+      </HeaderItems>
+    </HeaderContainer>
   )
 }
 

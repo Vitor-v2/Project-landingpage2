@@ -24,15 +24,11 @@ const LoginForm = () => {
           placeholder='Email'
           {...register('email', { required: 'Email is required' })}
         />
-        {/* {formErrors.email && <p>{formErrors.email.message}</p>} */}
-
         <Input
           type='password'
           placeholder='Password'
           {...register('password', { required: 'Password is required' })}
         />
-        {/* {formErrors.password && <p>{formErrors.password.message}</p>} */}
-
         <SubmitButton type='submit'>Login</SubmitButton>
         <SubmitButton type='button' onClick={loginWithGoogle}>
           Login with Google

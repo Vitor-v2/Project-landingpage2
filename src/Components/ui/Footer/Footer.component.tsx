@@ -1,9 +1,9 @@
-import './footer.styles.css'
+import { FooterContainer, FooterLink } from './footer.style'
 
 const Footer = () => {
   return (
-    <div className='container'>
-      <div className='footer-title'>
+    <FooterContainer>
+      <FooterLink to='/'>
         <svg
           width='40'
           height='40'
@@ -37,25 +37,25 @@ const Footer = () => {
           CLUB <br />
           CLOTHING
         </h4>
-      </div>
-      <div className='item-container'>
-        <h3>Início</h3>
-        <p>Home</p>
-      </div>
+      </FooterLink>
       <div className='item-container'>
         <h3>Sobre-nós</h3>
-        <p>Informações da empresa</p>
-        <p>Empresa</p>
-        <p>Contato</p>
-        <p>Blog</p>
+        <p>Cnpj: 12.345.678/0001-90</p>
+        <p>Empresa: CLUB CLOTHING.LTDA</p>
+        <p>Contato: (11) 1234-5678</p>
+        <FooterLink
+          to='https://maps.app.goo.gl/1kp9d32vmneoFCYM8'
+          target='_blank'
+        >
+          Localização
+        </FooterLink>
       </div>
       <div className='item-container'>
         <h3>Suporte</h3>
         <p>FAQ</p>
         <p>Telefones</p>
-        <p>Chat</p>
       </div>
-    </div>
+    </FooterContainer>
   )
 }
 

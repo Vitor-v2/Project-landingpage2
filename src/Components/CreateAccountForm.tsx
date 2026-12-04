@@ -34,6 +34,7 @@ const CreateAccountForm = () => {
           placeholder='Last Name'
           {...register('lastName', { required: true })}
         />
+
         {errors.lastName && <span>This field is required</span>}
 
         <Input

@@ -1,9 +1,9 @@
-import './Categories.style.css'
 import type { Category } from '../../../types/category.types'
 import { useEffect, useState } from 'react'
 import { collection, getDocs } from 'firebase/firestore'
 import { db } from '../../../config/firebase.config'
 import { capitalize } from '../../../helpers/captalize'
+import { CategoriesContent, ItemGrid } from './Categories.style.ts'
 
 const Categories = () => {
   const [category, setCategory] = useState<Category[]>([])
@@ -32,14 +32,14 @@ const Categories = () => {
 
   return (
     <div className='container-categories'>
-      <div className='categories-content'>
+      <CategoriesContent>
         {category.map((category, index) => (
-          <div className='item-grid' id={`item${index + 1}`} key={category.id}>
+          <ItemGrid id={`item${index + 1}`} key={category.id}>
             <h3>{capitalize(category.name)}</h3>
             <img src={category.imageUrl} alt={category.name} />
-          </div>
+          </ItemGrid>
         ))}
-      </div>
+      </CategoriesContent>
     </div>
   )
 }
