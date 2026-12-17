@@ -1,11 +1,11 @@
 import { useForm } from 'react-hook-form'
 import {
   FormContainer,
-  Input,
   Form,
   SubmitButton,
   CheckboxContainer
 } from './Forms.style'
+import CustomInput from './CustomInput'
 
 const CreateAccountForm = () => {
   const {
@@ -15,39 +15,52 @@ const CreateAccountForm = () => {
   } = useForm()
 
   const onSubmit = (data: unknown) => {
-    alert(JSON.stringify(data))
+    console.log(JSON.stringify(data))
+    console.log(errors)
   }
 
   return (
     <FormContainer>
       <h2>Create New Account</h2>
       <Form onSubmit={handleSubmit(onSubmit)}>
-        <Input
+        <CustomInput
+          hasError={!!errors?.name}
           type='text'
           placeholder='Name'
           {...register('name', { required: true })}
         />
-        {errors.name && <span>This field is required</span>}
-
-        <Input
+        <CustomInput
+          hasError={!!errors?.lastName}
           type='text'
           placeholder='Last Name'
           {...register('lastName', { required: true })}
         />
-
-        {errors.lastName && <span>This field is required</span>}
-
-        <Input
+        <CustomInput
+          hasError={!!errors?.address}
           type='text'
           placeholder='Address'
           {...register('address', { required: true })}
         />
-        {errors.address && <span></span>}
+        <CustomInput
+          hasError={!!errors?.password}
+          type='password'
+          placeholder='Password'
+          {...register('password', {
+            required: true,
+            minLength: {
+              value: 6,
+              message: 'A senha deve conter no mínimo 6 caracteres'
+            }
+          })}
+        />
 
         <CheckboxContainer>
-          <input
+          <CustomInput
+            hasError={!!errors?.policies}
             type='checkbox'
-            {...register('policies', { required: true })}
+            {...register('policies', {
+              required: 'Você deve concordar com as políticas'
+            })}
           />
           <label>I agree to the policies</label>
         </CheckboxContainer>
